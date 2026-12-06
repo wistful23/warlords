@@ -11,7 +11,6 @@ import com.def.warlords.util.Util;
 import javax.imageio.ImageIO;
 import javax.swing.JComponent;
 import javax.swing.Timer;
-import java.awt.Component;
 import java.awt.EventQueue;
 import java.awt.Point;
 import java.awt.SecondaryLoop;
@@ -146,7 +145,8 @@ public class MainComponent extends JComponent implements Platform {
         private static final int BUTTON_DOWN_MASK =
                 MouseEvent.BUTTON1_DOWN_MASK | MouseEvent.BUTTON2_DOWN_MASK | MouseEvent.BUTTON3_DOWN_MASK;
 
-        private MouseEvent e;
+        private SimpleMouseEvent event;
+        private boolean released = true;
 
         private long lastPaintTime = 0;
 
@@ -158,55 +158,57 @@ public class MainComponent extends JComponent implements Platform {
         }
 
         public boolean isReleased() {
-            return e == null || (e.getModifiersEx() & BUTTON_DOWN_MASK) == 0;
+            return released;
         }
 
         public void paint(Graphics g) {
-            if (e == null) {
+            if (event == null) {
                 return;
             }
-            controller.drawCursor(g, e);
+            controller.drawCursor(g, event);
         }
 
         public void updateKeyModifiers(int modifiers) {
-            if (e != null) {
-                e = new MouseEvent((Component) e.getSource(), e.getID(), e.getWhen(),
-                        e.getModifiersEx() & BUTTON_DOWN_MASK | modifiers,
-                        e.getX(), e.getY(), e.getClickCount(), e.isPopupTrigger());
+            if (event != null) {
+                event = new SimpleMouseEvent(event, modifiers);
             }
         }
 
         @Override
         public void mousePressed(MouseEvent e) {
             repaint();
-            this.e = e;
-            controller.mousePressed(e);
+            controller.mousePressed(update(e));
         }
 
         @Override
         public void mouseReleased(MouseEvent e) {
             repaint();
-            this.e = e;
-            controller.mouseReleased(e);
+            controller.mouseReleased(update(e));
         }
 
         @Override
         public void mouseExited(MouseEvent e) {
             repaint();
-            this.e = null;
+            event = null;
+            released = true;
         }
 
         @Override
         public void mouseDragged(MouseEvent e) {
             repaintOnMove();
-            this.e = e;
-            controller.mouseDragged(e);
+            controller.mouseDragged(update(e));
         }
 
         @Override
         public void mouseMoved(MouseEvent e) {
             repaintOnMove();
-            this.e = e;
+            update(e);
+        }
+
+        private SimpleMouseEvent update(MouseEvent e) {
+            released = (e.getModifiersEx() & BUTTON_DOWN_MASK) == 0;
+            event = new SimpleMouseEvent(e);
+            return event;
         }
 
         private void repaintOnMove() {
@@ -224,7 +226,7 @@ public class MainComponent extends JComponent implements Platform {
         public void keyPressed(KeyEvent e) {
             repaint();
             mouse.updateKeyModifiers(e.getModifiersEx());
-            controller.keyPressed(e, mouse.isReleased());
+            controller.keyPressed(new SimpleKeyEvent(e), mouse.isReleased());
         }
 
         @Override

@@ -15,6 +15,8 @@ import com.def.warlords.graphics.BitmapInfo;
 import com.def.warlords.graphics.Cursor;
 import com.def.warlords.graphics.Graphics;
 import com.def.warlords.gui.Container;
+import com.def.warlords.gui.event.KeyEvent;
+import com.def.warlords.gui.event.MouseEvent;
 import com.def.warlords.platform.PlatformHolder;
 import com.def.warlords.sound.Sound;
 import com.def.warlords.sound.SoundInfo;
@@ -23,8 +25,6 @@ import com.def.warlords.util.Timer;
 import com.def.warlords.util.Toggle;
 import com.def.warlords.util.Util;
 
-import java.awt.event.KeyEvent;
-import java.awt.event.MouseEvent;
 import java.io.IOException;
 import java.util.List;
 
@@ -567,7 +567,7 @@ public class MainController implements FormController, MenuController, GameContr
         } else if (activeContainer != null && activeContainer.isEnabled()) {
             cursor = activeContainer.getCursor(e);
         }
-        cursor.draw(g, e.getPoint());
+        cursor.draw(g, e.getX(), e.getY());
     }
 
     public void mousePressed(MouseEvent e) {

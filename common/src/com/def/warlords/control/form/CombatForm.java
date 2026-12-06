@@ -9,10 +9,10 @@ import com.def.warlords.gui.GrayPanel;
 import com.def.warlords.gui.Image;
 import com.def.warlords.gui.Label;
 import com.def.warlords.gui.Rectangle;
+import com.def.warlords.gui.event.KeyEvent;
+import com.def.warlords.gui.event.MouseEvent;
 import com.def.warlords.util.Util;
 
-import java.awt.event.KeyEvent;
-import java.awt.event.MouseEvent;
 import java.util.ArrayDeque;
 import java.util.List;
 import java.util.Queue;

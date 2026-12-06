@@ -2,8 +2,7 @@ package com.def.warlords.control.menu;
 
 import com.def.warlords.gui.Menu;
 import com.def.warlords.gui.MenuBar;
-
-import java.awt.event.KeyEvent;
+import com.def.warlords.gui.event.KeyEvent;
 
 import static com.def.warlords.control.common.Dimensions.SCREEN_WIDTH;
 

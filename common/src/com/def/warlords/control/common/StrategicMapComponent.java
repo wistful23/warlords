@@ -6,9 +6,8 @@ import com.def.warlords.graphics.BitmapInfo;
 import com.def.warlords.graphics.Graphics;
 import com.def.warlords.graphics.Palette;
 import com.def.warlords.gui.Component;
+import com.def.warlords.gui.event.MouseEvent;
 import com.def.warlords.util.Util;
-
-import java.awt.event.MouseEvent;
 
 import static com.def.warlords.control.common.Dimensions.*;
 
@@ -108,7 +107,7 @@ public class StrategicMapComponent extends Component {
 
     @Override
     public void mouseDragged(MouseEvent e) {
-        if (contains(e.getPoint())) {
+        if (contains(e.getX(), e.getY())) {
             positionDragged((e.getX() - MAP_X) / 2, (e.getY() - MAP_Y) / 2);
         }
     }

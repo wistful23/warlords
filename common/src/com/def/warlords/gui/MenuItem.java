@@ -4,10 +4,9 @@ import com.def.warlords.graphics.Font;
 import com.def.warlords.graphics.FontFactory;
 import com.def.warlords.graphics.Graphics;
 import com.def.warlords.graphics.Palette;
+import com.def.warlords.gui.event.KeyEvent;
+import com.def.warlords.gui.event.MouseEvent;
 import com.def.warlords.util.Toggle;
-
-import java.awt.event.KeyEvent;
-import java.awt.event.MouseEvent;
 
 /**
  * @author wistful23
@@ -60,7 +59,7 @@ public class MenuItem extends Component {
 
     @Override
     public void keyPressed(KeyEvent e) {
-        if (e.getKeyCode() == keyCode && e.getModifiersEx() == keyModifier) {
+        if (e.getKeyCode() == keyCode && e.getModifiers() == keyModifier) {
             onSelected();
         }
     }

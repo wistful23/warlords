@@ -6,12 +6,12 @@ import com.def.warlords.game.Game;
 import com.def.warlords.game.model.*;
 import com.def.warlords.graphics.*;
 import com.def.warlords.gui.Component;
+import com.def.warlords.gui.event.KeyEvent;
+import com.def.warlords.gui.event.MouseEvent;
 import com.def.warlords.util.DeveloperMode;
 import com.def.warlords.util.Timer;
 import com.def.warlords.util.Util;
 
-import java.awt.event.KeyEvent;
-import java.awt.event.MouseEvent;
 import java.util.Queue;
 import java.util.function.Consumer;
 
@@ -377,7 +377,7 @@ public class PlayingMap extends Component {
             return false;
         }
         // Reset.
-        if (!selection.isEmpty() && (e.isControlDown() || e.getButton() == MouseEvent.BUTTON3)) {
+        if (!selection.isEmpty() && (e.isControlDown() || e.getButton() == MouseEvent.BUTTON_RIGHT)) {
             selection.reset();
             return false;
         }

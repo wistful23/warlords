@@ -7,8 +7,8 @@ import com.def.warlords.graphics.Bitmap;
 import com.def.warlords.graphics.Cursor;
 import com.def.warlords.graphics.Graphics;
 import com.def.warlords.graphics.Palette;
+import com.def.warlords.gui.event.MouseEvent;
 
-import java.awt.event.MouseEvent;
 import java.util.List;
 
 /**

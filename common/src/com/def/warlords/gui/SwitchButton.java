@@ -4,8 +4,7 @@ import com.def.warlords.graphics.Bitmap;
 import com.def.warlords.graphics.BitmapFactory;
 import com.def.warlords.graphics.BitmapInfo;
 import com.def.warlords.graphics.Graphics;
-
-import java.awt.event.MouseEvent;
+import com.def.warlords.gui.event.MouseEvent;
 
 /**
  * @author wistful23
@@ -41,7 +40,7 @@ public class SwitchButton extends Button {
 
     @Override
     public boolean mousePressed(MouseEvent e) {
-        pressed = contains(e.getPoint());
+        pressed = contains(e.getX(), e.getY());
         return true;
     }
 

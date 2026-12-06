@@ -4,11 +4,10 @@ import com.def.warlords.control.common.GameHelper;
 import com.def.warlords.game.Computer;
 import com.def.warlords.game.Game;
 import com.def.warlords.game.model.*;
+import com.def.warlords.gui.event.KeyEvent;
 import com.def.warlords.util.DeveloperMode;
 import com.def.warlords.util.Logger;
 import com.def.warlords.util.Util;
-
-import java.awt.event.KeyEvent;
 
 /**
  * @author wistful23
@@ -33,7 +32,7 @@ public class DeveloperController {
     }
 
     public boolean processKeyEvent(KeyEvent e) {
-        if (e.getModifiersEx() != (KeyEvent.SHIFT_DOWN_MASK | KeyEvent.CTRL_DOWN_MASK)) {
+        if (e.getModifiers() != (KeyEvent.SHIFT_DOWN_MASK | KeyEvent.CTRL_DOWN_MASK)) {
             return false;
         }
         final int keyCode = e.getKeyCode();

@@ -2,8 +2,7 @@ package com.def.warlords.gui;
 
 import com.def.warlords.graphics.Graphics;
 import com.def.warlords.graphics.Sprite;
-
-import java.awt.event.MouseEvent;
+import com.def.warlords.gui.event.MouseEvent;
 
 /**
  * @author wistful23

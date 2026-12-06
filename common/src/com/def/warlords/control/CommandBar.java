@@ -6,8 +6,7 @@ import com.def.warlords.graphics.Cursor;
 import com.def.warlords.gui.Button;
 import com.def.warlords.gui.Container;
 import com.def.warlords.gui.ImageButton;
-
-import java.awt.event.MouseEvent;
+import com.def.warlords.gui.event.MouseEvent;
 
 /**
  * @author wistful23

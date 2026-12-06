@@ -4,9 +4,8 @@ import com.def.warlords.graphics.Font;
 import com.def.warlords.graphics.FontFactory;
 import com.def.warlords.graphics.Graphics;
 import com.def.warlords.graphics.Palette;
-
-import java.awt.event.KeyEvent;
-import java.awt.event.MouseEvent;
+import com.def.warlords.gui.event.KeyEvent;
+import com.def.warlords.gui.event.MouseEvent;
 
 /**
  * @author wistful23
@@ -75,7 +74,7 @@ public class Keyboard extends Container {
             activeComponent = null;
         }
         for (final Component component : components) {
-            if (component.contains(e.getPoint())) {
+            if (component.contains(e.getX(), e.getY())) {
                 component.setSelected(true);
                 activeComponent = component;
                 break;

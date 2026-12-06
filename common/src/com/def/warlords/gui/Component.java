@@ -3,11 +3,9 @@ package com.def.warlords.gui;
 import com.def.warlords.graphics.Cursor;
 import com.def.warlords.graphics.Graphics;
 import com.def.warlords.graphics.Palette;
+import com.def.warlords.gui.event.KeyEvent;
+import com.def.warlords.gui.event.MouseEvent;
 import com.def.warlords.util.DeveloperMode;
-
-import java.awt.Point;
-import java.awt.event.KeyEvent;
-import java.awt.event.MouseEvent;
 
 /**
  * @author wistful23
@@ -73,8 +71,8 @@ public class Component {
         this.tag = tag;
     }
 
-    public boolean contains(Point p) {
-        return p.x >= x && p.y >= y && p.x < x + width && p.y < y + height;
+    public boolean contains(int x, int y) {
+        return x >= this.x && y >= this.y && x < this.x + width && y < this.y + height;
     }
 
     public void paint(Graphics g) {

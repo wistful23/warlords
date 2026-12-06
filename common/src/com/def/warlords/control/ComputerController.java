@@ -3,10 +3,10 @@ package com.def.warlords.control;
 import com.def.warlords.control.form.CombatForm;
 import com.def.warlords.game.*;
 import com.def.warlords.game.model.*;
+import com.def.warlords.gui.event.KeyEvent;
+import com.def.warlords.gui.event.MouseEvent;
 import com.def.warlords.util.Util;
 
-import java.awt.event.KeyEvent;
-import java.awt.event.MouseEvent;
 import java.util.List;
 
 /**

@@ -1,9 +1,8 @@
 package com.def.warlords.control.form;
 
 import com.def.warlords.graphics.Cursor;
-
-import java.awt.event.KeyEvent;
-import java.awt.event.MouseEvent;
+import com.def.warlords.gui.event.KeyEvent;
+import com.def.warlords.gui.event.MouseEvent;
 
 /**
  * @author wistful23

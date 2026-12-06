@@ -1,6 +1,6 @@
 package com.def.warlords.gui;
 
-import java.awt.event.MouseEvent;
+import com.def.warlords.gui.event.MouseEvent;
 
 /**
  * @author wistful23
@@ -45,7 +45,7 @@ public class Button extends Component {
     @Override
     public boolean mousePressed(MouseEvent e) {
         if (!selected) {
-            pressed = contains(e.getPoint());
+            pressed = contains(e.getX(), e.getY());
             return true;
         }
         return false;
@@ -67,6 +67,6 @@ public class Button extends Component {
 
     @Override
     public void mouseDragged(MouseEvent e) {
-        pressed = contains(e.getPoint());
+        pressed = contains(e.getX(), e.getY());
     }
 }

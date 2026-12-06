@@ -4,9 +4,8 @@ import com.def.warlords.graphics.Font;
 import com.def.warlords.graphics.FontFactory;
 import com.def.warlords.graphics.Graphics;
 import com.def.warlords.graphics.Palette;
+import com.def.warlords.gui.event.MouseEvent;
 import com.def.warlords.util.Toggle;
-
-import java.awt.event.MouseEvent;
 
 /**
  * @author wistful23
@@ -112,7 +111,7 @@ public class Menu extends Container {
             activeComponent = null;
         }
         for (final Component component : components) {
-            if (component.isEnabled() && component.contains(e.getPoint())) {
+            if (component.isEnabled() && component.contains(e.getX(), e.getY())) {
                 component.setSelected(true);
                 activeComponent = component;
                 break;

@@ -1,10 +1,9 @@
 package com.def.warlords.control.form;
 
 import com.def.warlords.graphics.Cursor;
+import com.def.warlords.gui.event.MouseEvent;
 import com.def.warlords.sound.Sound;
 import com.def.warlords.sound.SoundInfo;
-
-import java.awt.event.MouseEvent;
 
 /**
  * @author wistful23

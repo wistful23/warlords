@@ -13,12 +13,12 @@ import androidx.core.graphics.toRectF
 import com.def.warlords.control.MainController
 import com.def.warlords.control.common.Dimensions
 import com.def.warlords.graphics.BitmapImage
+import com.def.warlords.gui.event.MouseEvent
 import com.def.warlords.platform.Platform
 import com.def.warlords.platform.PlatformHolder
 import com.def.warlords.sound.Sound
 import com.def.warlords.util.Logger
 import com.def.warlords.util.Timer
-import java.awt.event.MouseEvent
 import java.io.InputStream
 
 private const val OFFSET_TOP = 32
@@ -158,7 +158,6 @@ class MainView(private val context: Context) : View(context), Platform {
         override fun onTouch(v: View, event: MotionEvent): Boolean {
             val x = (event.x.toInt() - dstRect.left) * Dimensions.SCREEN_WIDTH / dstRect.width()
             val y = (event.y.toInt() - dstRect.top) * Dimensions.SCREEN_HEIGHT / dstRect.height()
-            val e = MouseEvent(x, y)
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
                     if (SystemClock.uptimeMillis() - lastUpEventTime < ViewConfiguration.getDoubleTapTimeout()) {
@@ -166,16 +165,18 @@ class MainView(private val context: Context) : View(context), Platform {
                     } else {
                         clickCount = 1
                     }
-                    e.clickCount = clickCount
+                    val e = MouseEvent(x, y, clickCount)
                     thread.post { controller.mousePressed(e) }
                 }
 
                 MotionEvent.ACTION_UP -> {
                     lastUpEventTime = SystemClock.uptimeMillis()
+                    val e = MouseEvent(x, y)
                     thread.post { controller.mouseReleased(e) }
                 }
 
                 MotionEvent.ACTION_MOVE -> {
+                    val e = MouseEvent(x, y)
                     thread.post { controller.mouseDragged(e) }
                 }
 

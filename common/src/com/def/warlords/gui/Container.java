@@ -2,10 +2,10 @@ package com.def.warlords.gui;
 
 import com.def.warlords.graphics.Cursor;
 import com.def.warlords.graphics.Graphics;
+import com.def.warlords.gui.event.KeyEvent;
+import com.def.warlords.gui.event.MouseEvent;
 import com.def.warlords.util.Util;
 
-import java.awt.event.KeyEvent;
-import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -63,7 +63,7 @@ public class Container extends Component {
             return Cursor.DEFAULT;
         }
         for (final Component component : Util.reverse(components)) {
-            if (component.isVisible() && component.contains(e.getPoint())) {
+            if (component.isVisible() && component.contains(e.getX(), e.getY())) {
                 return component.getCursor(e);
             }
         }
@@ -79,7 +79,7 @@ public class Container extends Component {
             return false;
         }
         for (final Component component : Util.reverse(components)) {
-            if (component.isEnabled() && component.contains(e.getPoint())) {
+            if (component.isEnabled() && component.contains(e.getX(), e.getY())) {
                 if (component.mousePressed(e)) {
                     activeComponent = component;
                     return true;

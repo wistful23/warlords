@@ -1,7 +1,5 @@
 package com.def.warlords.graphics;
 
-import java.awt.Point;
-
 /**
  * @author wistful23
  * @version 1.23
@@ -47,9 +45,9 @@ public enum Cursor {
         this.hy = hy;
     }
 
-    public void draw(Graphics g, Point p) {
+    public void draw(Graphics g, int x, int y) {
         if (sprite != null) {
-            sprite.draw(g, p.x - hx, p.y - hy);
+            sprite.draw(g, x - hx, y - hy);
         }
     }
 }

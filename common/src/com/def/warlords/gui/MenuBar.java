@@ -2,8 +2,7 @@ package com.def.warlords.gui;
 
 import com.def.warlords.graphics.Graphics;
 import com.def.warlords.graphics.Palette;
-
-import java.awt.event.MouseEvent;
+import com.def.warlords.gui.event.MouseEvent;
 
 /**
  * @author wistful23
@@ -56,7 +55,7 @@ public class MenuBar extends Container {
     public void mouseDragged(MouseEvent e) {
         // NOTE: W always selects the last menu if the rest empty space of the menu bar is clicked.
         for (final Component component : components) {
-            if (component != activeComponent && component.isEnabled() && component.contains(e.getPoint())) {
+            if (component != activeComponent && component.isEnabled() && component.contains(e.getX(), e.getY())) {
                 if (activeComponent != null) {
                     activeComponent.setSelected(false);
                 }
