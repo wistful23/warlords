@@ -1,8 +1,7 @@
 package com.def.warlords.gui;
 
+import com.def.warlords.graphics.Graphics;
 import com.def.warlords.graphics.SpritePair;
-
-import java.awt.Graphics;
 
 /**
  * @author wistful23

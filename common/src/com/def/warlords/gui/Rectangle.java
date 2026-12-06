@@ -1,7 +1,7 @@
 package com.def.warlords.gui;
 
-import java.awt.Color;
-import java.awt.Graphics;
+import com.def.warlords.graphics.Color;
+import com.def.warlords.graphics.Graphics;
 
 /**
  * @author wistful23

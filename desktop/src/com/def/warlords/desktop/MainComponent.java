@@ -1,6 +1,8 @@
 package com.def.warlords.desktop;
 
 import com.def.warlords.control.MainController;
+import com.def.warlords.graphics.BitmapImage;
+import com.def.warlords.graphics.Graphics;
 import com.def.warlords.platform.Platform;
 import com.def.warlords.platform.PlatformHolder;
 import com.def.warlords.sound.Sound;
@@ -9,7 +11,10 @@ import com.def.warlords.util.Util;
 import javax.imageio.ImageIO;
 import javax.swing.JComponent;
 import javax.swing.Timer;
-import java.awt.*;
+import java.awt.Component;
+import java.awt.EventQueue;
+import java.awt.Point;
+import java.awt.SecondaryLoop;
 import java.awt.event.*;
 import java.awt.image.BufferedImage;
 import java.io.FileNotFoundException;
@@ -65,8 +70,17 @@ public class MainComponent extends JComponent implements Platform {
     }
 
     @Override
-    public BufferedImage getBufferedImage(String fileName) throws IOException {
-        return ImageIO.read(getResourceAsStream(fileName));
+    public BitmapImage getBitmapImage(String fileName) throws IOException {
+        final BufferedImage image = ImageIO.read(getResourceAsStream(fileName));
+        if (image == null) {
+            throw new FileNotFoundException("Image is not found: " + fileName);
+        }
+        return new SimpleBitmapImage(image);
+    }
+
+    @Override
+    public BitmapImage createBitmapImage(int width, int height) {
+        return new SimpleBitmapImage(width, height);
     }
 
     @Override
@@ -119,9 +133,10 @@ public class MainComponent extends JComponent implements Platform {
     }
 
     @Override
-    public void paint(Graphics g) {
-        controller.paint(g);
-        mouse.paint(g);
+    public void paint(java.awt.Graphics g) {
+        final Graphics graphics = new SimpleGraphics(g);
+        controller.paint(graphics);
+        mouse.paint(graphics);
     }
 
     private final class Mouse extends MouseAdapter {

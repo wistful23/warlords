@@ -1,13 +1,13 @@
 package com.def.warlords.gui;
 
+import com.def.warlords.graphics.Color;
 import com.def.warlords.graphics.Font;
 import com.def.warlords.graphics.FontFactory;
+import com.def.warlords.graphics.Graphics;
 import com.def.warlords.graphics.Palette;
 import com.def.warlords.util.Timer;
 import com.def.warlords.util.Util;
 
-import java.awt.Color;
-import java.awt.Graphics;
 import java.awt.event.KeyEvent;
 import java.util.function.Function;
 

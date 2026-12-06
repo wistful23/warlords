@@ -1,8 +1,7 @@
 package com.def.warlords.game.model;
 
+import com.def.warlords.graphics.Color;
 import com.def.warlords.graphics.Palette;
-
-import java.awt.Color;
 
 /**
  * @author wistful23

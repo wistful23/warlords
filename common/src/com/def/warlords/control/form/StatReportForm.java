@@ -6,11 +6,11 @@ import com.def.warlords.game.Player;
 import com.def.warlords.game.model.ArmyGroup;
 import com.def.warlords.game.model.City;
 import com.def.warlords.game.model.EmpireType;
+import com.def.warlords.graphics.Graphics;
 import com.def.warlords.graphics.Palette;
 import com.def.warlords.gui.Label;
 import com.def.warlords.util.Util;
 
-import java.awt.Graphics;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;

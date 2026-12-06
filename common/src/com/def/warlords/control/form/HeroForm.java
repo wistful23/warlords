@@ -6,11 +6,11 @@ import com.def.warlords.control.common.StrategicMapComponent;
 import com.def.warlords.game.model.*;
 import com.def.warlords.graphics.Font;
 import com.def.warlords.graphics.FontFactory;
+import com.def.warlords.graphics.Graphics;
 import com.def.warlords.graphics.Palette;
 import com.def.warlords.gui.*;
 import com.def.warlords.util.Util;
 
-import java.awt.Graphics;
 import java.util.List;
 
 /**

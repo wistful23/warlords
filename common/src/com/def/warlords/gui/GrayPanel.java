@@ -3,9 +3,8 @@ package com.def.warlords.gui;
 import com.def.warlords.graphics.Bitmap;
 import com.def.warlords.graphics.BitmapFactory;
 import com.def.warlords.graphics.BitmapInfo;
+import com.def.warlords.graphics.Graphics;
 import com.def.warlords.graphics.Palette;
-
-import java.awt.Graphics;
 
 /**
  * @author wistful23

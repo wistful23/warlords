@@ -1,8 +1,5 @@
 package com.def.warlords.graphics;
 
-import java.awt.Graphics;
-import java.awt.image.BufferedImage;
-
 /**
  * @author wistful23
  * @version 1.23
@@ -15,13 +12,13 @@ public class Bitmap {
         bitmap.drawSprite(g, x, y, width, height, tx, ty);
     }
 
-    private final BufferedImage image;
+    private final BitmapImage image;
 
-    public Bitmap(BufferedImage image) {
+    public Bitmap(BitmapImage image) {
         this.image = image;
     }
 
-    public BufferedImage getImage() {
+    public BitmapImage getImage() {
         return image;
     }
 
@@ -29,6 +26,6 @@ public class Bitmap {
         if ((ty & 1) > 0 || (height & 1) > 0) {
             throw new IllegalArgumentException("Invalid sprite parameters");
         }
-        g.drawImage(image, x, y, x + width, y + height, tx, ty >> 1, tx + width, (ty + height) >> 1, null);
+        g.drawImage(image, x, y, x + width, y + height, tx, ty >> 1, tx + width, (ty + height) >> 1);
     }
 }

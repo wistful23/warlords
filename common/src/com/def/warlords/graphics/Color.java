@@ -1,6 +1,10 @@
-package java.awt;
+package com.def.warlords.graphics;
 
-public class Color {
+/**
+ * @author wistful23
+ * @version 1.23
+ */
+public final class Color {
 
     private final int rgb;
 

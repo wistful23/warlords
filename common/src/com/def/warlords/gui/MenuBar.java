@@ -1,8 +1,8 @@
 package com.def.warlords.gui;
 
+import com.def.warlords.graphics.Graphics;
 import com.def.warlords.graphics.Palette;
 
-import java.awt.Graphics;
 import java.awt.event.MouseEvent;
 
 /**

@@ -2,8 +2,8 @@ package com.def.warlords.gui;
 
 import com.def.warlords.graphics.Font;
 import com.def.warlords.graphics.FontFactory;
+import com.def.warlords.graphics.Graphics;
 
-import java.awt.Graphics;
 import java.util.stream.Stream;
 
 /**

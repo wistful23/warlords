@@ -1,10 +1,10 @@
 package com.def.warlords.gui;
 
 import com.def.warlords.graphics.Cursor;
+import com.def.warlords.graphics.Graphics;
 import com.def.warlords.graphics.Palette;
 import com.def.warlords.util.DeveloperMode;
 
-import java.awt.Graphics;
 import java.awt.Point;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;

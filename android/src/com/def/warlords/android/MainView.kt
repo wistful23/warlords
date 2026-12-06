@@ -12,14 +12,13 @@ import android.view.ViewConfiguration
 import androidx.core.graphics.toRectF
 import com.def.warlords.control.MainController
 import com.def.warlords.control.common.Dimensions
+import com.def.warlords.graphics.BitmapImage
 import com.def.warlords.platform.Platform
 import com.def.warlords.platform.PlatformHolder
 import com.def.warlords.sound.Sound
 import com.def.warlords.util.Logger
 import com.def.warlords.util.Timer
-import java.awt.Graphics
 import java.awt.event.MouseEvent
-import java.awt.image.BufferedImage
 import java.io.InputStream
 
 private const val OFFSET_TOP = 32
@@ -33,8 +32,8 @@ class MainView(private val context: Context) : View(context), Platform {
     private val controller = MainController()
 
     private val dstRect: Rect
-    private var backBuffer = Graphics(Dimensions.SCREEN_WIDTH, Dimensions.SCREEN_HEIGHT)
-    private var frontBuffer = Graphics(Dimensions.SCREEN_WIDTH, Dimensions.SCREEN_HEIGHT)
+    private var backBuffer = SimpleGraphics(Dimensions.SCREEN_WIDTH, Dimensions.SCREEN_HEIGHT)
+    private var frontBuffer = SimpleGraphics(Dimensions.SCREEN_WIDTH, Dimensions.SCREEN_HEIGHT)
     private var dosScreen: DosScreen? = null
 
     private var lastPaintTime = 0L
@@ -103,10 +102,14 @@ class MainView(private val context: Context) : View(context), Platform {
         return context.assets.open(fileName)
     }
 
-    override fun getBufferedImage(fileName: String): BufferedImage {
+    override fun getBitmapImage(fileName: String): BitmapImage {
         context.assets.open(fileName).use { stream ->
-            return BufferedImage(BitmapFactory.decodeStream(stream))
+            return SimpleBitmapImage(BitmapFactory.decodeStream(stream))
         }
+    }
+
+    override fun createBitmapImage(width: Int, height: Int): BitmapImage {
+        return SimpleBitmapImage(width, height)
     }
 
     override fun getSound(fileName: String, listener: Runnable): Sound {

@@ -6,8 +6,7 @@ import com.def.warlords.game.model.City;
 import com.def.warlords.game.model.Tile;
 import com.def.warlords.graphics.Bitmap;
 import com.def.warlords.graphics.BitmapInfo;
-
-import java.awt.Graphics;
+import com.def.warlords.graphics.Graphics;
 
 import static com.def.warlords.control.common.Dimensions.*;
 

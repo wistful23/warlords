@@ -1,6 +1,5 @@
 package com.def.warlords.graphics;
 
-import java.awt.Graphics;
 import java.awt.Point;
 
 /**

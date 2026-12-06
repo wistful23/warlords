@@ -6,9 +6,8 @@ import com.def.warlords.game.Game;
 import com.def.warlords.game.model.*;
 import com.def.warlords.graphics.Font;
 import com.def.warlords.graphics.FontFactory;
+import com.def.warlords.graphics.Graphics;
 import com.def.warlords.gui.Container;
-
-import java.awt.Graphics;
 
 /**
  * @author wistful23

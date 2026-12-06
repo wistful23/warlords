@@ -7,11 +7,11 @@ import com.def.warlords.game.model.ArmyDelivery;
 import com.def.warlords.game.model.ArmyFactory;
 import com.def.warlords.game.model.City;
 import com.def.warlords.game.model.EmpireType;
+import com.def.warlords.graphics.Graphics;
 import com.def.warlords.graphics.Sprite;
 import com.def.warlords.gui.*;
 import com.def.warlords.util.Util;
 
-import java.awt.Graphics;
 import java.util.List;
 
 /**

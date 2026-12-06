@@ -10,7 +10,6 @@ import com.def.warlords.util.DeveloperMode;
 import com.def.warlords.util.Timer;
 import com.def.warlords.util.Util;
 
-import java.awt.Graphics;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 import java.util.Queue;

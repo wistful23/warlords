@@ -5,9 +5,9 @@ import com.def.warlords.game.Game;
 import com.def.warlords.game.model.*;
 import com.def.warlords.graphics.Bitmap;
 import com.def.warlords.graphics.Cursor;
+import com.def.warlords.graphics.Graphics;
 import com.def.warlords.graphics.Palette;
 
-import java.awt.Graphics;
 import java.awt.event.MouseEvent;
 import java.util.List;
 

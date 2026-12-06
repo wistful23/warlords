@@ -13,6 +13,7 @@ import com.def.warlords.graphics.Bitmap;
 import com.def.warlords.graphics.BitmapFactory;
 import com.def.warlords.graphics.BitmapInfo;
 import com.def.warlords.graphics.Cursor;
+import com.def.warlords.graphics.Graphics;
 import com.def.warlords.gui.Container;
 import com.def.warlords.platform.PlatformHolder;
 import com.def.warlords.sound.Sound;
@@ -22,7 +23,6 @@ import com.def.warlords.util.Timer;
 import com.def.warlords.util.Toggle;
 import com.def.warlords.util.Util;
 
-import java.awt.Graphics;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 import java.io.IOException;

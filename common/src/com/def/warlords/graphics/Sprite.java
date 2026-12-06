@@ -1,7 +1,5 @@
 package com.def.warlords.graphics;
 
-import java.awt.Graphics;
-
 /**
  * @author wistful23
  * @version 1.23

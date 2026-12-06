@@ -1,9 +1,9 @@
 package com.def.warlords.gui;
 
 import com.def.warlords.graphics.Cursor;
+import com.def.warlords.graphics.Graphics;
 import com.def.warlords.util.Util;
 
-import java.awt.Graphics;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;

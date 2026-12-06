@@ -3,11 +3,11 @@ package com.def.warlords.control.common;
 import com.def.warlords.game.model.EmpireType;
 import com.def.warlords.graphics.Bitmap;
 import com.def.warlords.graphics.BitmapInfo;
+import com.def.warlords.graphics.Graphics;
 import com.def.warlords.graphics.Palette;
 import com.def.warlords.gui.Component;
 import com.def.warlords.util.Util;
 
-import java.awt.Graphics;
 import java.awt.event.MouseEvent;
 
 import static com.def.warlords.control.common.Dimensions.*;
