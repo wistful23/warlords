@@ -487,7 +487,7 @@ public class MainController implements FormController, MenuController, GameContr
         showMessage("As no players are involved in the..");
         showMessage("game I bid you a fond 'FAREWELL' ...");
         showMessage("Hit any key to return to DOS.");
-        System.exit(0);
+        PlatformHolder.getPlatform().exit();
     }
 
     @Override
