@@ -4,6 +4,7 @@ material = "1.12.0"
 agp = "8.7.3"
 kotlin = "2.1.10"
 slf4jSimple = "2.0.16"
+teavm = "0.17.0"
 testng = "7.10.2"
 
 [libraries]
@@ -15,3 +16,4 @@ testng = { module = "org.testng:testng", version.ref = "testng" }
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+teavm = { id = "org.teavm", version.ref = "teavm" }
