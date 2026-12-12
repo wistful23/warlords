@@ -32,7 +32,11 @@ public final class Logger {
     }
 
     private static String getLocation() {
-        final StackTraceElement e = new Throwable().getStackTrace()[2];
+        final StackTraceElement[] stackTrace = new Throwable().getStackTrace();
+        if (stackTrace == null || stackTrace.length <= 2) {
+            return "unknown";
+        }
+        final StackTraceElement e = stackTrace[2];
         final String className = e.getClassName();
         return className.substring(className.lastIndexOf('.') + 1) + '.' + e.getMethodName() + ':' + e.getLineNumber();
     }
