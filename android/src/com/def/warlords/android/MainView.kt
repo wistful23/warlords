@@ -19,7 +19,11 @@ import com.def.warlords.platform.PlatformHolder
 import com.def.warlords.sound.Sound
 import com.def.warlords.util.Logger
 import com.def.warlords.util.Timer
+import java.io.File
+import java.io.FileInputStream
+import java.io.FileOutputStream
 import java.io.InputStream
+import java.io.OutputStream
 
 private const val OFFSET_TOP = 32
 
@@ -94,12 +98,16 @@ class MainView(private val context: Context) : View(context), Platform {
         dosScreen = DosScreen(dstRect.toRectF(), context, this::postInvalidate)
     }
 
-    override fun getAppDirPath(): String {
-        return context.filesDir.path
-    }
-
     override fun getResourceAsStream(fileName: String): InputStream {
         return context.assets.open(fileName)
+    }
+
+    override fun openFileInputStream(fileName: String): InputStream {
+        return FileInputStream(File(context.filesDir, fileName))
+    }
+
+    override fun openFileOutputStream(fileName: String): OutputStream {
+        return FileOutputStream(File(context.filesDir, fileName))
     }
 
     override fun getBitmapImage(fileName: String): BitmapImage {

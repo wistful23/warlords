@@ -16,9 +16,12 @@ import java.awt.Point;
 import java.awt.SecondaryLoop;
 import java.awt.event.*;
 import java.awt.image.BufferedImage;
+import java.io.FileInputStream;
 import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 
 import static com.def.warlords.control.common.Dimensions.*;
 
@@ -55,17 +58,22 @@ public class MainComponent extends JComponent implements Platform {
     }
 
     @Override
-    public String getAppDirPath() {
-        return ".";
-    }
-
-    @Override
     public InputStream getResourceAsStream(String fileName) throws IOException {
         final InputStream in = getClass().getResourceAsStream("/" + fileName);
         if (in == null) {
             throw new FileNotFoundException("Resource is not found: " + fileName);
         }
         return in;
+    }
+
+    @Override
+    public InputStream openFileInputStream(String fileName) throws IOException {
+        return new FileInputStream(fileName);
+    }
+
+    @Override
+    public OutputStream openFileOutputStream(String fileName) throws IOException {
+        return new FileOutputStream(fileName);
     }
 
     @Override
