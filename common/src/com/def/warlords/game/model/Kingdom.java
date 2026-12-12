@@ -203,8 +203,8 @@ public class Kingdom implements Record {
 
     private boolean initCities() {
         try (final BufferedReader br = createBufferedReader("cities.txt")) {
-            while (br.ready()) {
-                final String s = br.readLine();
+            String s;
+            while ((s = br.readLine()) != null) {
                 final String name = s.substring(0, 15).trim();
                 final int pos = Integer.parseInt(s.substring(16, 21).trim());
                 final String portToken = s.substring(23, 28).trim();
@@ -253,8 +253,8 @@ public class Kingdom implements Record {
         Collections.shuffle(cryptTypes);
         try (final BufferedReader br = createBufferedReader("buildings.txt")) {
             int index = 0;
-            while (br.ready()) {
-                final String s = br.readLine();
+            String s;
+            while ((s = br.readLine()) != null) {
                 final String name = s.substring(0, 18).trim();
                 final int pos = Integer.parseInt(s.substring(20, 25).trim());
                 final BuildingType type = BuildingType.valueOf(s.substring(27).toUpperCase());
@@ -295,8 +295,8 @@ public class Kingdom implements Record {
         Collections.shuffle(crypts);
         try (final BufferedReader br = createBufferedReader("artifacts.txt")) {
             int index = 0;
-            while (br.ready()) {
-                final String s = br.readLine();
+            String s;
+            while ((s = br.readLine()) != null) {
                 final String name = s.substring(0, 17).trim();
                 final int battle = Integer.parseInt(s.substring(19, 20));
                 final int command = Integer.parseInt(s.substring(22, 23));
@@ -316,8 +316,9 @@ public class Kingdom implements Record {
 
     private boolean initAllyFactories() {
         try (final BufferedReader br = createBufferedReader("allies.txt")) {
-            while (br.ready()) {
-                allyFactories.add(parseArmyFactory(br.readLine(), 0));
+            String s;
+            while ((s = br.readLine()) != null) {
+                allyFactories.add(parseArmyFactory(s, 0));
             }
         } catch (IOException e) {
             Logger.error("Failed to read ally factories");
@@ -329,8 +330,9 @@ public class Kingdom implements Record {
 
     private boolean initHeroNames() {
         try (final BufferedReader br = createBufferedReader("heroes.txt")) {
-            while (br.ready()) {
-                heroNames.add(br.readLine());
+            String s;
+            while ((s = br.readLine()) != null) {
+                heroNames.add(s);
             }
         } catch (IOException e) {
             Logger.error("Failed to read hero names");
@@ -344,9 +346,7 @@ public class Kingdom implements Record {
         final InputStream in = PlatformHolder.getPlatform().getResourceAsStream(fileName);
         final BufferedReader br = new BufferedReader(new InputStreamReader(in));
         // Skip the header.
-        if (br.ready()) {
-            br.readLine();
-        }
+        br.readLine();
         return br;
     }
 
