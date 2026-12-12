@@ -5,6 +5,7 @@ import com.def.warlords.sound.Sound;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 
 /**
  * Platform-specific features.
@@ -16,9 +17,10 @@ public interface Platform {
 
     void exit();
 
-    String getAppDirPath();
-
     InputStream getResourceAsStream(String fileName) throws IOException;
+
+    InputStream openFileInputStream(String fileName) throws IOException;
+    OutputStream openFileOutputStream(String fileName) throws IOException;
 
     BitmapImage getBitmapImage(String fileName) throws IOException;
     BitmapImage createBitmapImage(int width, int height);
