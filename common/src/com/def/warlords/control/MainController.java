@@ -127,7 +127,8 @@ public class MainController implements FormController, MenuController, GameContr
 
     @Override
     public Timer createTimer(Runnable listener) {
-        return new Timer(() -> PlatformHolder.getPlatform().invokeLater(listener, 0));
+        return PlatformHolder.getPlatform().createTimer(
+                () -> PlatformHolder.getPlatform().invokeLater(listener, 0));
     }
 
     @Override

@@ -2,7 +2,7 @@ package com.def.warlords.android
 
 import android.content.Context
 import android.graphics.*
-import com.def.warlords.util.Timer
+import com.def.warlords.util.DefaultTimer
 
 private const val TEXT_SIZE = 64f
 
@@ -12,7 +12,7 @@ class DosScreen(private val dstRect: RectF, context: Context, repaint: Runnable)
     private val fontPaint: Paint = Paint()
 
     private var showCursor = true
-    private val timer = Timer { showCursor = !showCursor; repaint.run() }
+    private val timer = DefaultTimer { showCursor = !showCursor; repaint.run() }
 
     init {
         fontPaint.typeface = Typeface.createFromAsset(context.assets, "dos.ttf")

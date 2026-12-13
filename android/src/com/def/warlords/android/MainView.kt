@@ -17,8 +17,8 @@ import com.def.warlords.gui.event.MouseEvent
 import com.def.warlords.platform.Platform
 import com.def.warlords.platform.PlatformHolder
 import com.def.warlords.sound.Sound
+import com.def.warlords.util.DefaultTimer
 import com.def.warlords.util.Logger
-import com.def.warlords.util.Timer
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
@@ -89,7 +89,7 @@ class MainView(private val context: Context) : View(context), Platform {
         if (sync) {
             thread.join()
         }
-        Timer.release()
+        DefaultTimer.release()
         PlatformHolder.setPlatform(null)
     }
 
