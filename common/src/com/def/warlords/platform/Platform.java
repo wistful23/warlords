@@ -2,6 +2,8 @@ package com.def.warlords.platform;
 
 import com.def.warlords.graphics.BitmapImage;
 import com.def.warlords.sound.Sound;
+import com.def.warlords.util.DefaultTimer;
+import com.def.warlords.util.Timer;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -31,6 +33,10 @@ public interface Platform {
     void stopSecondaryLoop();
 
     void invokeLater(Runnable action, int delay);
+
+    default Timer createTimer(Runnable listener) {
+        return new DefaultTimer(listener);
+    }
 
     boolean isVirtualKeyboardRequired();
 }
