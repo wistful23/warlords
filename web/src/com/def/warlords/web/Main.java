@@ -1,20 +1,29 @@
 package com.def.warlords.web;
 
-import org.teavm.jso.canvas.CanvasRenderingContext2D;
+import com.def.warlords.util.Logger;
 import org.teavm.jso.dom.html.HTMLCanvasElement;
 import org.teavm.jso.dom.html.HTMLDocument;
-
-import static com.def.warlords.control.common.Dimensions.*;
 
 public class Main {
 
     public static void main(String[] args) {
         final HTMLCanvasElement canvas =
                 (HTMLCanvasElement) HTMLDocument.current().getElementById("canvas");
-        canvas.setWidth(SCREEN_WIDTH);
-        canvas.setHeight(SCREEN_HEIGHT);
-        final CanvasRenderingContext2D ctx = (CanvasRenderingContext2D) canvas.getContext("2d");
-        ctx.setFillStyle("#0000ff");
-        ctx.fillRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
+        final AssetStore assets = new AssetStore();
+        assets.load(new AssetStore.LoadListener() {
+            @Override
+            public void onProgress(int loaded, int total) {
+            }
+
+            @Override
+            public void onComplete() {
+                new MainView(assets, canvas).start();
+            }
+
+            @Override
+            public void onError(String message) {
+                Logger.error(message);
+            }
+        });
     }
 }
