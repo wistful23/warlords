@@ -30,6 +30,9 @@ val assembleWeb by tasks.registering(Sync::class) {
     dependsOn("generateJavaScript")
     into(layout.buildDirectory.dir("dist"))
     from("src/index.html")
+    from("../data") {
+        into("data")
+    }
     from(layout.buildDirectory.dir("generated/teavm/js")) {
         into("js")
     }
