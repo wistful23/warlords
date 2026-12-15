@@ -1,6 +1,5 @@
 package com.def.warlords.game.model;
 
-import com.def.warlords.platform.PlatformHolder;
 import com.def.warlords.record.Record;
 import com.def.warlords.record.RecordInputStream;
 import com.def.warlords.record.RecordOutputStream;
@@ -20,6 +19,11 @@ import java.util.List;
  * @version 1.23
  */
 public class Kingdom implements Record {
+
+    @FunctionalInterface
+    public interface DataProvider {
+        InputStream open(DataInfo dataInfo) throws IOException;
+    }
 
     public static final int MAP_WIDTH = 109;
     public static final int MAP_HEIGHT = 156;
@@ -92,10 +96,10 @@ public class Kingdom implements Record {
     private final List<ArmyFactory> allyFactories = new ArrayList<>();
     private final List<String> heroNames = new ArrayList<>();
 
-    public boolean init() {
+    public boolean init(DataProvider dataProvider) {
         initEmpires();
-        return initMap() && initCities() && initBuildings() && initArtifacts() &&
-                initAllyFactories() && initHeroNames();
+        return initMap(dataProvider) && initCities(dataProvider) && initBuildings(dataProvider) &&
+                initArtifacts(dataProvider) && initAllyFactories(dataProvider) && initHeroNames(dataProvider);
     }
 
     public Empire getEmpire(EmpireType empireType) {
@@ -182,8 +186,8 @@ public class Kingdom implements Record {
         }
     }
 
-    private boolean initMap() {
-        try (final InputStream in = PlatformHolder.getPlatform().openDataInputStream(DataInfo.MAP)) {
+    private boolean initMap(DataProvider dataProvider) {
+        try (final InputStream in = dataProvider.open(DataInfo.MAP)) {
             final byte[] map = new byte[MAP_SIZE * 2];
             final int size = in.read(map);
             if (size < map.length) {
@@ -201,8 +205,8 @@ public class Kingdom implements Record {
         return true;
     }
 
-    private boolean initCities() {
-        try (final BufferedReader br = createBufferedReader(DataInfo.CITIES)) {
+    private boolean initCities(DataProvider dataProvider) {
+        try (final BufferedReader br = createBufferedReader(dataProvider, DataInfo.CITIES)) {
             String s;
             while ((s = br.readLine()) != null) {
                 final String name = s.substring(0, 15).trim();
@@ -243,7 +247,7 @@ public class Kingdom implements Record {
         return true;
     }
 
-    private boolean initBuildings() {
+    private boolean initBuildings(DataProvider dataProvider) {
         final List<CryptType> cryptTypes = new ArrayList<>();
         for (final CryptType cryptType : CryptType.values()) {
             for (int i = 0; i < cryptType.getCount(); ++i) {
@@ -251,7 +255,7 @@ public class Kingdom implements Record {
             }
         }
         Collections.shuffle(cryptTypes);
-        try (final BufferedReader br = createBufferedReader(DataInfo.BUILDINGS)) {
+        try (final BufferedReader br = createBufferedReader(dataProvider, DataInfo.BUILDINGS)) {
             int index = 0;
             String s;
             while ((s = br.readLine()) != null) {
@@ -284,7 +288,7 @@ public class Kingdom implements Record {
         return true;
     }
 
-    private boolean initArtifacts() {
+    private boolean initArtifacts(DataProvider dataProvider) {
         final List<Crypt> crypts = new ArrayList<>();
         for (int index = CRYPT_INDEX_OFFSET; index < buildings.size(); ++index) {
             final Crypt crypt = (Crypt) buildings.get(index);
@@ -293,7 +297,7 @@ public class Kingdom implements Record {
             }
         }
         Collections.shuffle(crypts);
-        try (final BufferedReader br = createBufferedReader(DataInfo.ARTIFACTS)) {
+        try (final BufferedReader br = createBufferedReader(dataProvider, DataInfo.ARTIFACTS)) {
             int index = 0;
             String s;
             while ((s = br.readLine()) != null) {
@@ -314,8 +318,8 @@ public class Kingdom implements Record {
         return true;
     }
 
-    private boolean initAllyFactories() {
-        try (final BufferedReader br = createBufferedReader(DataInfo.ALLIES)) {
+    private boolean initAllyFactories(DataProvider dataProvider) {
+        try (final BufferedReader br = createBufferedReader(dataProvider, DataInfo.ALLIES)) {
             String s;
             while ((s = br.readLine()) != null) {
                 allyFactories.add(parseArmyFactory(s, 0));
@@ -328,8 +332,8 @@ public class Kingdom implements Record {
         return true;
     }
 
-    private boolean initHeroNames() {
-        try (final BufferedReader br = createBufferedReader(DataInfo.HEROES)) {
+    private boolean initHeroNames(DataProvider dataProvider) {
+        try (final BufferedReader br = createBufferedReader(dataProvider, DataInfo.HEROES)) {
             String s;
             while ((s = br.readLine()) != null) {
                 heroNames.add(s);
@@ -342,8 +346,8 @@ public class Kingdom implements Record {
         return true;
     }
 
-    private BufferedReader createBufferedReader(DataInfo dataInfo) throws IOException {
-        final InputStream in = PlatformHolder.getPlatform().openDataInputStream(dataInfo);
+    private BufferedReader createBufferedReader(DataProvider dataProvider, DataInfo dataInfo) throws IOException {
+        final InputStream in = dataProvider.open(dataInfo);
         final BufferedReader br = new BufferedReader(new InputStreamReader(in));
         // Skip the header.
         br.readLine();
