@@ -31,7 +31,7 @@ public final class BitmapFactory {
         if (bitmap == null) {
             BitmapImage image = null;
             try {
-                image = PlatformHolder.getPlatform().getBitmapImage("img/" + bitmapInfo.getFileName());
+                image = PlatformHolder.getPlatform().getBitmapImage(bitmapInfo);
             } catch (IOException e) {
                 Logger.error("Cannot get bitmap image for " + bitmapInfo);
                 e.printStackTrace();

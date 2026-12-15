@@ -183,7 +183,7 @@ public class Kingdom implements Record {
     }
 
     private boolean initMap() {
-        try (final InputStream in = PlatformHolder.getPlatform().getResourceAsStream("illuria.map")) {
+        try (final InputStream in = PlatformHolder.getPlatform().openDataInputStream(DataInfo.MAP)) {
             final byte[] map = new byte[MAP_SIZE * 2];
             final int size = in.read(map);
             if (size < map.length) {
@@ -202,7 +202,7 @@ public class Kingdom implements Record {
     }
 
     private boolean initCities() {
-        try (final BufferedReader br = createBufferedReader("cities.txt")) {
+        try (final BufferedReader br = createBufferedReader(DataInfo.CITIES)) {
             String s;
             while ((s = br.readLine()) != null) {
                 final String name = s.substring(0, 15).trim();
@@ -251,7 +251,7 @@ public class Kingdom implements Record {
             }
         }
         Collections.shuffle(cryptTypes);
-        try (final BufferedReader br = createBufferedReader("buildings.txt")) {
+        try (final BufferedReader br = createBufferedReader(DataInfo.BUILDINGS)) {
             int index = 0;
             String s;
             while ((s = br.readLine()) != null) {
@@ -293,7 +293,7 @@ public class Kingdom implements Record {
             }
         }
         Collections.shuffle(crypts);
-        try (final BufferedReader br = createBufferedReader("artifacts.txt")) {
+        try (final BufferedReader br = createBufferedReader(DataInfo.ARTIFACTS)) {
             int index = 0;
             String s;
             while ((s = br.readLine()) != null) {
@@ -315,7 +315,7 @@ public class Kingdom implements Record {
     }
 
     private boolean initAllyFactories() {
-        try (final BufferedReader br = createBufferedReader("allies.txt")) {
+        try (final BufferedReader br = createBufferedReader(DataInfo.ALLIES)) {
             String s;
             while ((s = br.readLine()) != null) {
                 allyFactories.add(parseArmyFactory(s, 0));
@@ -329,7 +329,7 @@ public class Kingdom implements Record {
     }
 
     private boolean initHeroNames() {
-        try (final BufferedReader br = createBufferedReader("heroes.txt")) {
+        try (final BufferedReader br = createBufferedReader(DataInfo.HEROES)) {
             String s;
             while ((s = br.readLine()) != null) {
                 heroNames.add(s);
@@ -342,8 +342,8 @@ public class Kingdom implements Record {
         return true;
     }
 
-    private BufferedReader createBufferedReader(String fileName) throws IOException {
-        final InputStream in = PlatformHolder.getPlatform().getResourceAsStream(fileName);
+    private BufferedReader createBufferedReader(DataInfo dataInfo) throws IOException {
+        final InputStream in = PlatformHolder.getPlatform().openDataInputStream(dataInfo);
         final BufferedReader br = new BufferedReader(new InputStreamReader(in));
         // Skip the header.
         br.readLine();

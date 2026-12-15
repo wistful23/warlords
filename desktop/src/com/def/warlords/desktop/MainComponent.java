@@ -1,11 +1,14 @@
 package com.def.warlords.desktop;
 
 import com.def.warlords.control.MainController;
+import com.def.warlords.game.model.DataInfo;
 import com.def.warlords.graphics.BitmapImage;
+import com.def.warlords.graphics.BitmapInfo;
 import com.def.warlords.graphics.Graphics;
 import com.def.warlords.platform.Platform;
 import com.def.warlords.platform.PlatformHolder;
 import com.def.warlords.sound.Sound;
+import com.def.warlords.sound.SoundInfo;
 import com.def.warlords.util.Util;
 
 import javax.imageio.ImageIO;
@@ -58,15 +61,6 @@ public class MainComponent extends JComponent implements Platform {
     }
 
     @Override
-    public InputStream getResourceAsStream(String fileName) throws IOException {
-        final InputStream in = getClass().getResourceAsStream("/" + fileName);
-        if (in == null) {
-            throw new FileNotFoundException("Resource is not found: " + fileName);
-        }
-        return in;
-    }
-
-    @Override
     public InputStream openFileInputStream(String fileName) throws IOException {
         return new FileInputStream(fileName);
     }
@@ -77,10 +71,15 @@ public class MainComponent extends JComponent implements Platform {
     }
 
     @Override
-    public BitmapImage getBitmapImage(String fileName) throws IOException {
-        final BufferedImage image = ImageIO.read(getResourceAsStream(fileName));
+    public InputStream openDataInputStream(DataInfo dataInfo) throws IOException {
+        return getResourceAsStream(dataInfo.getFileName());
+    }
+
+    @Override
+    public BitmapImage getBitmapImage(BitmapInfo bitmapInfo) throws IOException {
+        final BufferedImage image = ImageIO.read(getResourceAsStream("img/" + bitmapInfo.getFileName()));
         if (image == null) {
-            throw new FileNotFoundException("Image is not found: " + fileName);
+            throw new FileNotFoundException("Image is not found: " + bitmapInfo);
         }
         return new SimpleBitmapImage(image);
     }
@@ -91,10 +90,18 @@ public class MainComponent extends JComponent implements Platform {
     }
 
     @Override
-    public Sound getSound(String fileName, Runnable listener) throws IOException {
+    public Sound getSound(SoundInfo soundInfo, Runnable listener) throws IOException {
         final SimpleSound sound = new SimpleSound();
-        sound.init(getResourceAsStream(fileName), listener, this::repaint);
+        sound.init(getResourceAsStream("sound/" + soundInfo.getFileName()), listener, this::repaint);
         return sound;
+    }
+
+    private InputStream getResourceAsStream(String fileName) throws IOException {
+        final InputStream in = getClass().getResourceAsStream("/" + fileName);
+        if (in == null) {
+            throw new FileNotFoundException("Resource is not found: " + fileName);
+        }
+        return in;
     }
 
     @Override
