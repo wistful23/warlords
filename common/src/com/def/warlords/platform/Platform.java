@@ -1,7 +1,10 @@
 package com.def.warlords.platform;
 
+import com.def.warlords.game.model.DataInfo;
 import com.def.warlords.graphics.BitmapImage;
+import com.def.warlords.graphics.BitmapInfo;
 import com.def.warlords.sound.Sound;
+import com.def.warlords.sound.SoundInfo;
 import com.def.warlords.util.DefaultTimer;
 import com.def.warlords.util.Timer;
 
@@ -19,15 +22,15 @@ public interface Platform {
 
     void exit();
 
-    InputStream getResourceAsStream(String fileName) throws IOException;
-
     InputStream openFileInputStream(String fileName) throws IOException;
     OutputStream openFileOutputStream(String fileName) throws IOException;
 
-    BitmapImage getBitmapImage(String fileName) throws IOException;
+    InputStream openDataInputStream(DataInfo dataInfo) throws IOException;
+
+    BitmapImage getBitmapImage(BitmapInfo bitmapInfo) throws IOException;
     BitmapImage createBitmapImage(int width, int height);
 
-    Sound getSound(String fileName, Runnable listener) throws IOException;
+    Sound getSound(SoundInfo soundInfo, Runnable listener) throws IOException;
 
     void startSecondaryLoop();
     void stopSecondaryLoop();

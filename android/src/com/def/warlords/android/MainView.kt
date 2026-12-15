@@ -12,11 +12,14 @@ import android.view.ViewConfiguration
 import androidx.core.graphics.toRectF
 import com.def.warlords.control.MainController
 import com.def.warlords.control.common.Dimensions
+import com.def.warlords.game.model.DataInfo
 import com.def.warlords.graphics.BitmapImage
+import com.def.warlords.graphics.BitmapInfo
 import com.def.warlords.gui.event.MouseEvent
 import com.def.warlords.platform.Platform
 import com.def.warlords.platform.PlatformHolder
 import com.def.warlords.sound.Sound
+import com.def.warlords.sound.SoundInfo
 import com.def.warlords.util.DefaultTimer
 import com.def.warlords.util.Logger
 import java.io.File
@@ -98,10 +101,6 @@ class MainView(private val context: Context) : View(context), Platform {
         dosScreen = DosScreen(dstRect.toRectF(), context, this::postInvalidate)
     }
 
-    override fun getResourceAsStream(fileName: String): InputStream {
-        return context.assets.open(fileName)
-    }
-
     override fun openFileInputStream(fileName: String): InputStream {
         return FileInputStream(File(context.filesDir, fileName))
     }
@@ -110,8 +109,12 @@ class MainView(private val context: Context) : View(context), Platform {
         return FileOutputStream(File(context.filesDir, fileName))
     }
 
-    override fun getBitmapImage(fileName: String): BitmapImage {
-        context.assets.open(fileName).use { stream ->
+    override fun openDataInputStream(dataInfo: DataInfo): InputStream {
+        return context.assets.open(dataInfo.fileName)
+    }
+
+    override fun getBitmapImage(bitmapInfo: BitmapInfo): BitmapImage {
+        context.assets.open("img/" + bitmapInfo.fileName).use { stream ->
             return SimpleBitmapImage(BitmapFactory.decodeStream(stream))
         }
     }
@@ -120,8 +123,8 @@ class MainView(private val context: Context) : View(context), Platform {
         return SimpleBitmapImage(width, height)
     }
 
-    override fun getSound(fileName: String, listener: Runnable): Sound {
-        context.assets.openFd(fileName).use { fd ->
+    override fun getSound(soundInfo: SoundInfo, listener: Runnable): Sound {
+        context.assets.openFd("sound/" + soundInfo.fileName).use { fd ->
             return SimpleSound(fd, listener, this::repaint)
         }
     }

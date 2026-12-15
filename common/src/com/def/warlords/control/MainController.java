@@ -117,7 +117,7 @@ public class MainController implements FormController, MenuController, GameContr
             return null;
         }
         try {
-            return PlatformHolder.getPlatform().getSound("sound/" + soundInfo.getFileName(), listener);
+            return PlatformHolder.getPlatform().getSound(soundInfo, listener);
         } catch (IOException e) {
             Logger.error("Cannot get sound for " + soundInfo);
             e.printStackTrace();
