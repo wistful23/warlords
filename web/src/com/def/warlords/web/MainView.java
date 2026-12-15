@@ -1,0 +1,187 @@
+package com.def.warlords.web;
+
+import com.def.warlords.control.MainController;
+import com.def.warlords.game.model.DataInfo;
+import com.def.warlords.graphics.BitmapImage;
+import com.def.warlords.graphics.BitmapInfo;
+import com.def.warlords.graphics.Graphics;
+import com.def.warlords.platform.Platform;
+import com.def.warlords.platform.PlatformHolder;
+import com.def.warlords.sound.Sound;
+import com.def.warlords.sound.SoundInfo;
+import com.def.warlords.util.Logger;
+import com.def.warlords.util.Timer;
+import org.teavm.jso.browser.Window;
+import org.teavm.jso.canvas.CanvasRenderingContext2D;
+import org.teavm.jso.dom.events.Event;
+import org.teavm.jso.dom.html.HTMLCanvasElement;
+import org.teavm.jso.dom.html.TextRectangle;
+
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+
+import static com.def.warlords.control.common.Dimensions.*;
+
+public class MainView implements Platform {
+
+    private final MainController controller = new MainController();
+
+    private final Mouse mouse = new Mouse();
+
+    private final AssetStore assets;
+    private final HTMLCanvasElement canvas;
+    private final Graphics graphics;
+
+    private boolean paintScheduled;
+
+    public MainView(AssetStore assets, HTMLCanvasElement canvas) {
+        this.assets = assets;
+        this.canvas = canvas;
+        canvas.setWidth(SCREEN_WIDTH);
+        canvas.setHeight(SCREEN_HEIGHT);
+        this.graphics = new SimpleGraphics((CanvasRenderingContext2D) canvas.getContext("2d"));
+    }
+
+    public void start() {
+        PlatformHolder.setPlatform(this);
+        mouse.attach();
+        post(controller::start);
+    }
+
+    @Override
+    public void exit() {
+        // TODO(#19): Display retro DOS exit screen.
+        Logger.warn("Exit is not implemented yet");
+    }
+
+    @Override
+    public InputStream openFileInputStream(String fileName) throws IOException {
+        // TODO(#19): Load saved files from localStorage.
+        throw new FileNotFoundException(fileName);
+    }
+
+    @Override
+    public OutputStream openFileOutputStream(String fileName) throws IOException {
+        // TODO(#19): Save files to localStorage.
+        throw new IOException("File storage is not implemented yet");
+    }
+
+    @Override
+    public InputStream openDataInputStream(DataInfo dataInfo) throws IOException {
+        return assets.openDataInputStream(dataInfo);
+    }
+
+    @Override
+    public BitmapImage getBitmapImage(BitmapInfo bitmapInfo) throws IOException {
+        return assets.getBitmapImage(bitmapInfo);
+    }
+
+    @Override
+    public BitmapImage createBitmapImage(int width, int height) {
+        return new SimpleBitmapImage(width, height);
+    }
+
+    @Override
+    public Sound getSound(SoundInfo soundInfo, Runnable listener) throws IOException {
+        // TODO(#19): Return Web Audio SimpleSound.
+        return null;
+    }
+
+    @Override
+    public void startSecondaryLoop() {
+        // TODO(#19): Implement via TeaVM @Async coroutine loop.
+        Logger.warn("Secondary loop is not implemented yet");
+    }
+
+    @Override
+    public void stopSecondaryLoop() {
+        // TODO(#19): Implement via TeaVM @Async coroutine loop.
+        Logger.warn("Secondary loop is not implemented yet");
+    }
+
+    @Override
+    public void invokeLater(Runnable action, int delay) {
+        Window.setTimeout(() -> post(action), Math.max(0, delay));
+    }
+
+    @Override
+    public Timer createTimer(Runnable listener) {
+        return new SimpleTimer(listener);
+    }
+
+    @Override
+    public boolean isVirtualKeyboardRequired() {
+        return true;
+    }
+
+    private void post(Runnable action) {
+        repaint();
+        action.run();
+    }
+
+    private void repaint() {
+        if (paintScheduled) {
+            return;
+        }
+        paintScheduled = true;
+        Window.requestAnimationFrame(timestamp -> {
+            paintScheduled = false;
+            paint();
+        });
+    }
+
+    private void paint() {
+        controller.paint(graphics);
+        mouse.paint(graphics);
+    }
+
+    private final class Mouse {
+
+        private SimpleMouseEvent event;
+        private boolean released = true;
+
+        void attach() {
+            canvas.addEventListener("contextmenu", Event::preventDefault);
+            canvas.onMouseDown(e -> {
+                e.preventDefault();
+                final SimpleMouseEvent mouseEvent = update(e);
+                post(() -> controller.mousePressed(mouseEvent));
+            });
+            canvas.onMouseUp(e -> {
+                e.preventDefault();
+                final SimpleMouseEvent mouseEvent = update(e);
+                post(() -> controller.mouseReleased(mouseEvent));
+            });
+            canvas.onMouseMove(e -> {
+                final SimpleMouseEvent mouseEvent = update(e);
+                if (!released) {
+                    post(() -> controller.mouseDragged(mouseEvent));
+                } else {
+                    repaint();
+                }
+            });
+            canvas.onMouseLeave(e -> {
+                event = null;
+                released = true;
+                repaint();
+            });
+        }
+
+        void paint(Graphics g) {
+            if (event != null) {
+                controller.drawCursor(g, event);
+            }
+        }
+
+        private SimpleMouseEvent update(org.teavm.jso.dom.events.MouseEvent e) {
+            final TextRectangle rect = canvas.getBoundingClientRect();
+            final int x = rect.getWidth() > 0 ? (e.getClientX() - rect.getLeft()) * SCREEN_WIDTH / rect.getWidth() : 0;
+            final int y = rect.getHeight() > 0 ? (e.getClientY() - rect.getTop()) * SCREEN_HEIGHT / rect.getHeight() : 0;
+            event = new SimpleMouseEvent(x, y, e);
+            released = e.getButtons() == 0;
+            return event;
+        }
+    }
+}
