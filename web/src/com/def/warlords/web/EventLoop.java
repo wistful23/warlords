@@ -11,19 +11,27 @@ class EventLoop {
     private final Deque<Runnable> queue = new ArrayDeque<>();
 
     private AsyncCallback<Void> waiter;
+
+    private boolean running = true;
     private boolean secondaryLoopActive;
 
     void start() {
         new Thread(this::run).start();
     }
 
+    void quit() {
+        running = false;
+        secondaryLoopActive = false;
+        queue.clear();
+        wakeUp();
+    }
+
     void post(Runnable action) {
-        queue.addLast(action);
-        if (waiter != null) {
-            final AsyncCallback<Void> callback = waiter;
-            waiter = null;
-            callback.complete(null);
+        if (!running) {
+            return;
         }
+        queue.addLast(action);
+        wakeUp();
     }
 
     void startSecondaryLoop() {
@@ -31,8 +39,8 @@ class EventLoop {
             throw new IllegalStateException("Secondary loop is already started");
         }
         secondaryLoopActive = true;
-        while (secondaryLoopActive) {
-            nextTask().run();
+        while (running && secondaryLoopActive) {
+            runNextTask();
         }
     }
 
@@ -44,16 +52,27 @@ class EventLoop {
     }
 
     private void run() {
-        while (true) {
-            nextTask().run();
+        while (running) {
+            runNextTask();
         }
     }
 
-    private Runnable nextTask() {
-        while (queue.isEmpty()) {
+    private void runNextTask() {
+        while (running && queue.isEmpty()) {
             awaitTask();
         }
-        return queue.pollFirst();
+        final Runnable task = queue.pollFirst();
+        if (running && task != null) {
+            task.run();
+        }
+    }
+
+    private void wakeUp() {
+        if (waiter != null) {
+            final AsyncCallback<Void> callback = waiter;
+            waiter = null;
+            callback.complete(null);
+        }
     }
 
     @Async

@@ -9,7 +9,6 @@ import com.def.warlords.platform.Platform;
 import com.def.warlords.platform.PlatformHolder;
 import com.def.warlords.sound.Sound;
 import com.def.warlords.sound.SoundInfo;
-import com.def.warlords.util.Logger;
 import com.def.warlords.util.Timer;
 import org.teavm.jso.browser.Window;
 import org.teavm.jso.canvas.CanvasRenderingContext2D;
@@ -54,8 +53,9 @@ public class MainView implements Platform {
 
     @Override
     public void exit() {
-        // TODO(#19): Display retro DOS exit screen.
-        Logger.warn("Exit is not implemented yet");
+        eventLoop.quit();
+        SimpleTimer.release();
+        PlatformHolder.setPlatform(null);
     }
 
     @Override
