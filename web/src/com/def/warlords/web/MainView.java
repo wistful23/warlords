@@ -32,7 +32,10 @@ public class MainView implements Platform {
 
     private final AssetStore assets;
     private final HTMLCanvasElement canvas;
+    private final CanvasRenderingContext2D context;
     private final Graphics graphics;
+
+    private DosScreen dosScreen;
 
     private boolean paintScheduled;
 
@@ -41,7 +44,8 @@ public class MainView implements Platform {
         this.canvas = canvas;
         canvas.setWidth(SCREEN_WIDTH);
         canvas.setHeight(SCREEN_HEIGHT);
-        this.graphics = new SimpleGraphics((CanvasRenderingContext2D) canvas.getContext("2d"));
+        this.context = (CanvasRenderingContext2D) canvas.getContext("2d");
+        this.graphics = new SimpleGraphics(context);
     }
 
     public void start() {
@@ -56,6 +60,8 @@ public class MainView implements Platform {
         eventLoop.quit();
         SimpleTimer.release();
         PlatformHolder.setPlatform(null);
+        dosScreen = new DosScreen(this::repaint);
+        repaint();
     }
 
     @Override
@@ -135,6 +141,10 @@ public class MainView implements Platform {
     }
 
     private void paint() {
+        if (dosScreen != null) {
+            dosScreen.paint(context);
+            return;
+        }
         controller.paint(graphics);
         mouse.paint(graphics);
     }
