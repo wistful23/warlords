@@ -24,6 +24,7 @@ dependencies {
 teavm.js {
     mainClass.set("com.def.warlords.web.Main")
     targetFileName.set("warlords.js")
+    asyncEnabled.set(true)
 }
 
 val assembleWeb by tasks.registering(Sync::class) {

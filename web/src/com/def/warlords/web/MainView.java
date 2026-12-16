@@ -28,6 +28,7 @@ public class MainView implements Platform {
 
     private final MainController controller = new MainController();
 
+    private final EventLoop eventLoop = new EventLoop();
     private final Mouse mouse = new Mouse();
 
     private final AssetStore assets;
@@ -47,6 +48,7 @@ public class MainView implements Platform {
     public void start() {
         PlatformHolder.setPlatform(this);
         mouse.attach();
+        eventLoop.start();
         post(controller::start);
     }
 
@@ -91,14 +93,12 @@ public class MainView implements Platform {
 
     @Override
     public void startSecondaryLoop() {
-        // TODO(#19): Implement via TeaVM @Async coroutine loop.
-        Logger.warn("Secondary loop is not implemented yet");
+        eventLoop.startSecondaryLoop();
     }
 
     @Override
     public void stopSecondaryLoop() {
-        // TODO(#19): Implement via TeaVM @Async coroutine loop.
-        Logger.warn("Secondary loop is not implemented yet");
+        eventLoop.stopSecondaryLoop();
     }
 
     @Override
@@ -117,8 +117,10 @@ public class MainView implements Platform {
     }
 
     private void post(Runnable action) {
-        repaint();
-        action.run();
+        eventLoop.post(() -> {
+            repaint();
+            action.run();
+        });
     }
 
     private void repaint() {
