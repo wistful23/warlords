@@ -16,7 +16,6 @@ import org.teavm.jso.dom.events.Event;
 import org.teavm.jso.dom.html.HTMLCanvasElement;
 import org.teavm.jso.dom.html.TextRectangle;
 
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -66,14 +65,12 @@ public class MainView implements Platform {
 
     @Override
     public InputStream openFileInputStream(String fileName) throws IOException {
-        // TODO(#19): Load saved files from localStorage.
-        throw new FileNotFoundException(fileName);
+        return FileStorage.openFileInputStream(fileName);
     }
 
     @Override
     public OutputStream openFileOutputStream(String fileName) throws IOException {
-        // TODO(#19): Save files to localStorage.
-        throw new IOException("File storage is not implemented yet");
+        return FileStorage.openFileOutputStream(fileName);
     }
 
     @Override
