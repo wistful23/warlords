@@ -90,8 +90,7 @@ public class MainView implements Platform {
 
     @Override
     public Sound getSound(SoundInfo soundInfo, Runnable listener) throws IOException {
-        // TODO(#19): Return Web Audio SimpleSound.
-        return null;
+        return assets.getSound(soundInfo, () -> post(listener));
     }
 
     @Override
