@@ -3,11 +3,15 @@ package com.def.warlords.web;
 import com.def.warlords.game.model.DataInfo;
 import com.def.warlords.graphics.BitmapImage;
 import com.def.warlords.graphics.BitmapInfo;
+import com.def.warlords.sound.Sound;
+import com.def.warlords.sound.SoundInfo;
 import org.teavm.jso.ajax.XMLHttpRequest;
 import org.teavm.jso.dom.html.HTMLDocument;
 import org.teavm.jso.dom.html.HTMLImageElement;
 import org.teavm.jso.typedarrays.ArrayBuffer;
 import org.teavm.jso.typedarrays.Int8Array;
+import org.teavm.jso.webaudio.AudioBuffer;
+import org.teavm.jso.webaudio.AudioContext;
 
 import java.io.ByteArrayInputStream;
 import java.io.FileNotFoundException;
@@ -24,10 +28,13 @@ public class AssetStore {
 
     private static final String DATA_PREFIX = "data/";
 
+    private static final int TOTAL_COUNT = DataInfo.COUNT + BitmapInfo.COUNT + SoundInfo.COUNT;
+
     private final byte[][] dataFiles = new byte[DataInfo.COUNT][];
     private final SimpleBitmapImage[] images = new SimpleBitmapImage[BitmapInfo.COUNT];
+    private final AudioBuffer[] sounds = new AudioBuffer[SoundInfo.COUNT];
 
-    private static final int TOTAL_COUNT = DataInfo.COUNT + BitmapInfo.COUNT;
+    private final AudioContext audioContext = createAudioContext();
 
     private int loadedCount;
     private boolean failed;
@@ -40,6 +47,9 @@ public class AssetStore {
         }
         for (final BitmapInfo info : BitmapInfo.values()) {
             loadImage(info, listener);
+        }
+        for (final SoundInfo info : SoundInfo.values()) {
+            loadSound(info, listener);
         }
     }
 
@@ -57,6 +67,17 @@ public class AssetStore {
             throw new FileNotFoundException("Image is not found: " + bitmapInfo);
         }
         return image;
+    }
+
+    public Sound getSound(SoundInfo soundInfo, Runnable listener) throws IOException {
+        if (audioContext == null) {
+            return null;
+        }
+        final AudioBuffer buffer = sounds[soundInfo.ordinal()];
+        if (buffer == null) {
+            throw new FileNotFoundException("Sound is not found: " + soundInfo);
+        }
+        return new SimpleSound(audioContext, buffer, listener);
     }
 
     private void loadData(DataInfo dataInfo, LoadListener listener) {
@@ -86,6 +107,29 @@ public class AssetStore {
         img.setSrc(DATA_PREFIX + "img/" + bitmapInfo.getFileName());
     }
 
+    private void loadSound(SoundInfo soundInfo, LoadListener listener) {
+        if (audioContext == null) {
+            onAssetLoaded(listener);
+            return;
+        }
+        final XMLHttpRequest xhr = new XMLHttpRequest();
+        xhr.open("GET", DATA_PREFIX + "sound/" + soundInfo.getFileName(), true);
+        xhr.setResponseType("arraybuffer");
+        xhr.onLoad(e -> {
+            if (isHttpSuccess(xhr)) {
+                final ArrayBuffer buffer = (ArrayBuffer) xhr.getResponse();
+                audioContext.decodeAudioData(buffer, decoded -> {
+                    sounds[soundInfo.ordinal()] = decoded;
+                    onAssetLoaded(listener);
+                }, error -> onAssetFailed("Failed to decode sound: " + soundInfo, listener));
+            } else {
+                onAssetFailed("Failed to load sound: " + soundInfo + " (HTTP " + xhr.getStatus() + ")", listener);
+            }
+        });
+        xhr.onError(e -> onAssetFailed("Network error loading sound: " + soundInfo, listener));
+        xhr.send();
+    }
+
     private void onAssetLoaded(LoadListener listener) {
         if (failed) {
             return;
@@ -103,6 +147,14 @@ public class AssetStore {
         }
         failed = true;
         listener.onError(message);
+    }
+
+    private static AudioContext createAudioContext() {
+        try {
+            return new AudioContext();
+        } catch (RuntimeException e) {
+            return null;
+        }
     }
 
     private static boolean isHttpSuccess(XMLHttpRequest xhr) {
