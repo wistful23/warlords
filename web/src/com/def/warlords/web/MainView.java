@@ -5,14 +5,20 @@ import com.def.warlords.game.model.DataInfo;
 import com.def.warlords.graphics.BitmapImage;
 import com.def.warlords.graphics.BitmapInfo;
 import com.def.warlords.graphics.Graphics;
+import com.def.warlords.gui.event.MouseEvent;
 import com.def.warlords.platform.Platform;
 import com.def.warlords.platform.PlatformHolder;
 import com.def.warlords.sound.Sound;
 import com.def.warlords.sound.SoundInfo;
 import com.def.warlords.util.Timer;
+import com.def.warlords.util.Util;
+import org.teavm.jso.JSBody;
 import org.teavm.jso.browser.Window;
 import org.teavm.jso.canvas.CanvasRenderingContext2D;
+import org.teavm.jso.core.JSArrayReader;
 import org.teavm.jso.dom.events.Event;
+import org.teavm.jso.dom.events.Touch;
+import org.teavm.jso.dom.events.TouchEvent;
 import org.teavm.jso.dom.html.HTMLCanvasElement;
 import org.teavm.jso.dom.html.TextRectangle;
 
@@ -29,6 +35,7 @@ public class MainView implements Platform {
     private final EventLoop eventLoop = new EventLoop();
     private final Mouse mouse = new Mouse();
     private final Keyboard keyboard = new Keyboard();
+    private final TouchInput touch = new TouchInput();
 
     private final AssetStore assets;
     private final HTMLCanvasElement canvas;
@@ -52,6 +59,7 @@ public class MainView implements Platform {
         PlatformHolder.setPlatform(this);
         mouse.attach();
         keyboard.attach();
+        touch.attach();
         eventLoop.start();
         post(controller::start);
     }
@@ -117,7 +125,7 @@ public class MainView implements Platform {
 
     @Override
     public boolean isVirtualKeyboardRequired() {
-        return false;
+        return isCoarsePointer();
     }
 
     private void post(Runnable action) {
@@ -146,6 +154,17 @@ public class MainView implements Platform {
         controller.paint(graphics);
         mouse.paint(graphics);
     }
+
+    private static int toCanvasX(double clientX, TextRectangle rect) {
+        return rect.getWidth() > 0 ? (int) ((clientX - rect.getLeft()) * SCREEN_WIDTH / rect.getWidth()) : 0;
+    }
+
+    private static int toCanvasY(double clientY, TextRectangle rect) {
+        return rect.getHeight() > 0 ? (int) ((clientY - rect.getTop()) * SCREEN_HEIGHT / rect.getHeight()) : 0;
+    }
+
+    @JSBody(script = "return window.matchMedia('(pointer: coarse)').matches;")
+    private static native boolean isCoarsePointer();
 
     private final class Mouse {
 
@@ -197,8 +216,8 @@ public class MainView implements Platform {
 
         private SimpleMouseEvent update(org.teavm.jso.dom.events.MouseEvent e) {
             final TextRectangle rect = canvas.getBoundingClientRect();
-            final int x = rect.getWidth() > 0 ? (e.getClientX() - rect.getLeft()) * SCREEN_WIDTH / rect.getWidth() : 0;
-            final int y = rect.getHeight() > 0 ? (e.getClientY() - rect.getTop()) * SCREEN_HEIGHT / rect.getHeight() : 0;
+            final int x = toCanvasX(e.getClientX(), rect);
+            final int y = toCanvasY(e.getClientY(), rect);
             event = new SimpleMouseEvent(x, y, e);
             released = e.getButtons() == 0;
             return event;
@@ -218,6 +237,82 @@ public class MainView implements Platform {
                 mouse.updateKeyModifiers(SimpleKeyEvent.getModifiers(e));
                 repaint();
             });
+        }
+    }
+
+    private final class TouchInput {
+
+        private static final long DOUBLE_TAP_TIMEOUT_MS = 300;
+
+        private Integer touchId;
+        private long lastUpEventTime;
+        private int clickCount;
+
+        void attach() {
+            canvas.onTouchStart(e -> {
+                e.preventDefault();
+                if (touchId != null || e.getChangedTouches().getLength() == 0) {
+                    return;
+                }
+                final Touch touch = e.getChangedTouches().get(0);
+                touchId = touch.getIdentifier();
+                if (Util.uptimeMillis() - lastUpEventTime < DOUBLE_TAP_TIMEOUT_MS) {
+                    ++clickCount;
+                } else {
+                    clickCount = 1;
+                }
+                final MouseEvent mouseEvent = toMouseEvent(touch, clickCount);
+                post(() -> controller.mousePressed(mouseEvent));
+            });
+            canvas.onTouchMove(e -> {
+                e.preventDefault();
+                final Touch touch = findTouch(e);
+                if (touch == null) {
+                    return;
+                }
+                final MouseEvent mouseEvent = toMouseEvent(touch, 0);
+                post(() -> controller.mouseDragged(mouseEvent));
+            });
+            canvas.onTouchEnd(e -> {
+                e.preventDefault();
+                final Touch touch = findTouch(e);
+                if (touch == null) {
+                    return;
+                }
+                touchId = null;
+                lastUpEventTime = Util.uptimeMillis();
+                final MouseEvent mouseEvent = toMouseEvent(touch, 0);
+                post(() -> controller.mouseReleased(mouseEvent));
+            });
+            canvas.onTouchCancel(e -> {
+                e.preventDefault();
+                final Touch touch = findTouch(e);
+                if (touch == null) {
+                    return;
+                }
+                touchId = null;
+                final MouseEvent mouseEvent = toMouseEvent(touch, 0);
+                post(() -> controller.mouseReleased(mouseEvent));
+            });
+        }
+
+        private Touch findTouch(TouchEvent e) {
+            if (touchId == null) {
+                return null;
+            }
+            final JSArrayReader<Touch> touches = e.getChangedTouches();
+            for (int i = 0; i < touches.getLength(); ++i) {
+                final Touch touch = touches.get(i);
+                if (touch.getIdentifier() == touchId) {
+                    return touch;
+                }
+            }
+            return null;
+        }
+
+        private MouseEvent toMouseEvent(Touch touch, int count) {
+            final TextRectangle rect = canvas.getBoundingClientRect();
+            return new MouseEvent(toCanvasX(touch.getClientX(), rect), toCanvasY(touch.getClientY(), rect), count);
         }
     }
 }
