@@ -16,7 +16,7 @@ This project is an attempt to develop an authentic remake of the game with origi
 
 This is not a source port, the remake is developed from scratch in Java using the original resources. It doesn't use any game engines or third-party libraries.
 
-Initially the remake was developed as a desktop application for Windows, macOS and Linux but was later ported to Android.
+Initially the remake was developed as a desktop application for Windows, macOS and Linux and was later ported to Android and Web.
 
 The remake has two significant differences from the original game:
 * Neutral cities are guarded by a few spearmen of minimal strength.
@@ -42,6 +42,20 @@ SDK requirements: Android 15 (API level 35) and Java 8 [[#10](../../issues/10)].
 Use the Gradle script [build.gradle.kts](android/build.gradle.kts) to build the Android application.
 
 The best way to build and run the Android application is to configure a project in Android Studio or IntelliJ IDEA based on the Gradle scripts.
+
+### Web
+
+SDK requirements: Java 21 and Gradle 8.13.
+
+Use the Gradle script [build.gradle.kts](web/build.gradle.kts) to build the web application with TeaVM:
+```
+gradle :web:assembleWeb
+```
+
+The script outputs static files to `web/build/dist` which can be served locally with any HTTP server, for example:
+```
+python3 -m http.server --directory web/build/dist
+```
 
 ## Goals
 * Publish the game on Google Play.
