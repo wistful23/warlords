@@ -8,6 +8,10 @@ public class SimpleMouseEvent extends MouseEvent {
         super(x, y, e.getDetail(), getButton(e), getModifiers(e));
     }
 
+    public SimpleMouseEvent(SimpleMouseEvent e, int modifiers) {
+        super(e.getX(), e.getY(), e.getClickCount(), e.getButton(), modifiers);
+    }
+
     private static int getButton(org.teavm.jso.dom.events.MouseEvent e) {
         return switch (e.getButton()) {
             case org.teavm.jso.dom.events.MouseEvent.LEFT_BUTTON -> BUTTON_LEFT;
