@@ -28,6 +28,7 @@ public class MainView implements Platform {
 
     private final EventLoop eventLoop = new EventLoop();
     private final Mouse mouse = new Mouse();
+    private final Keyboard keyboard = new Keyboard();
 
     private final AssetStore assets;
     private final HTMLCanvasElement canvas;
@@ -50,6 +51,7 @@ public class MainView implements Platform {
     public void start() {
         PlatformHolder.setPlatform(this);
         mouse.attach();
+        keyboard.attach();
         eventLoop.start();
         post(controller::start);
     }
@@ -115,7 +117,7 @@ public class MainView implements Platform {
 
     @Override
     public boolean isVirtualKeyboardRequired() {
-        return true;
+        return false;
     }
 
     private void post(Runnable action) {
@@ -177,9 +179,19 @@ public class MainView implements Platform {
             });
         }
 
+        boolean isReleased() {
+            return released;
+        }
+
         void paint(Graphics g) {
             if (event != null) {
                 controller.drawCursor(g, event);
+            }
+        }
+
+        void updateKeyModifiers(int modifiers) {
+            if (event != null) {
+                event = new SimpleMouseEvent(event, modifiers);
             }
         }
 
@@ -190,6 +202,22 @@ public class MainView implements Platform {
             event = new SimpleMouseEvent(x, y, e);
             released = e.getButtons() == 0;
             return event;
+        }
+    }
+
+    private final class Keyboard {
+
+        void attach() {
+            final Window window = Window.current();
+            window.onKeyDown(e -> {
+                final SimpleKeyEvent keyEvent = new SimpleKeyEvent(e);
+                mouse.updateKeyModifiers(keyEvent.getModifiers());
+                post(() -> controller.keyPressed(keyEvent, mouse.isReleased()));
+            });
+            window.onKeyUp(e -> {
+                mouse.updateKeyModifiers(SimpleKeyEvent.getModifiers(e));
+                repaint();
+            });
         }
     }
 }
